@@ -1,19 +1,27 @@
 # kampd_assignment
 
-A new Flutter project.
+A Flutter app that fetches a list of videos from an API and plays them in a scrollable feed. State is managed with BLoC.
 
-## Getting Started
+## Structure
 
+- `lib/repository/` fetches and parses the video list over HTTP
+- `lib/bloc/` holds the events, states, and bloc for loading, loaded, and error states
+- `lib/models/` defines the video response model
+- `lib/views/` contains the home screen and the video player widget
 
-This project is a starting point for a Flutter application.
+## Packages
 
-A few resources to get you started if this is your first Flutter project:
+`flutter_bloc`, `http`, and `cached_video_player`
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Run
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
 
-https://drive.google.com/file/d/1FRLLjUOJGMXbJBc3eHE8WunHNk62mnVw/view?usp=share_link
+The API address is set in `lib/constants/app_strings.dart`.
+
+## Demo
+
+[Recording on Google Drive](https://drive.google.com/file/d/1FRLLjUOJGMXbJBc3eHE8WunHNk62mnVw/view?usp=share_link)
