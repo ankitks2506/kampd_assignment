@@ -1,20 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kampd_assignment/bloc/video_bloc.dart';
 import 'package:kampd_assignment/bloc/video_events.dart';
 import 'package:kampd_assignment/bloc/video_states.dart';
 import 'package:kampd_assignment/repository/video_repository.dart';
-import 'package:kampd_assignment/views/widgets.dart/video_player_widget.dart';
+import 'package:kampd_assignment/views/widgets/video_player_widget.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final VideoRepository? videoRepository;
+
+  const HomeScreen({super.key, this.videoRepository});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final videoBloc = VideoBloc(videoRepository: VideoRepository());
+  late final videoBloc = VideoBloc(
+    videoRepository: widget.videoRepository ?? VideoRepository(),
+  );
 
   @override
   void initState() {
@@ -45,10 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: "Home",
-            activeIcon: Icon(
-              Icons.home,
-              color: Colors.white,
-            ),
+            activeIcon: Icon(Icons.home, color: Colors.white),
           ),
           // BottomNavigationBarItem(
           //   icon: Icon(Icons.speaker_notes_outlined),
@@ -61,10 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.add_box_outlined),
             label: "Create",
-            activeIcon: Icon(
-              Icons.person_2_outlined,
-              color: Colors.white,
-            ),
+            activeIcon: Icon(Icons.person_2_outlined, color: Colors.white),
           ),
           // BottomNavigationBarItem(
           //   icon: Icon(Icons.search_rounded),
@@ -77,10 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.person_2_outlined),
             label: "Profile",
-            activeIcon: Icon(
-              Icons.person_2_outlined,
-              color: Colors.white,
-            ),
+            activeIcon: Icon(Icons.person_2_outlined, color: Colors.white),
           ),
         ],
       ),
@@ -89,9 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
           bloc: videoBloc,
           builder: (context, state) {
             if (state is VideoLoadingState) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              return const Center(child: CircularProgressIndicator());
             } else if (state is VideoLoadedState) {
               return PageView.builder(
                 scrollDirection: Axis.vertical,
@@ -104,9 +97,9 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             } else if (state is VideoErrorState) {
               return GestureDetector(
+                onTap: () => videoBloc.add(FetchVideos()),
                 child: const Center(
-                  child:
-                      Text('Oops! Failed to load video. Pull down to refresh.'),
+                  child: Text('Oops! Failed to load video. Tap to retry.'),
                 ),
               );
             } else {

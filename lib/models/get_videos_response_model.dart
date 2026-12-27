@@ -22,24 +22,24 @@ class Video {
   DateTime? createdAt;
 
   factory Video.fromJson(Map<String, dynamic> json) => Video(
-        contentId: json["contentId"],
-        caption: json["caption"],
-        thumbnail: json["thumbnail"],
-        url: json["url"],
-        views: json["views"],
-        likes: json["likes"],
-        createdAt: json["createdAt"] == null
-            ? null
-            : DateTime.parse(json["createdAt"]),
-      );
+    contentId: json["contentId"],
+    caption: json["caption"],
+    thumbnail: json["thumbnail"],
+    url: json["url"],
+    views: json["views"],
+    likes: json["likes"],
+    createdAt: json["createdAt"] == null
+        ? null
+        : DateTime.parse(json["createdAt"]),
+  );
 
   Map<String, dynamic> toJson() => {
-        "contentId": contentId,
-        "caption": caption,
-        "thumbnail": thumbnail,
-        "url": url,
-        "views": views,
-        "likes": likes,
-        "createdAt": createdAt?.toIso8601String(),
-      };
+    "contentId": contentId,
+    "caption": caption,
+    "thumbnail": thumbnail,
+    "url": url,
+    "views": views,
+    "likes": likes,
+    "createdAt": createdAt?.toIso8601String(),
+  };
 }

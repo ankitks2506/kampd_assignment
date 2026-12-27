@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "contentId": "1",
+      "caption": "A bee on a flower",
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "views": 1200,
+      "likes": 85,
+      "createdAt": "2023-03-05T10:00:00Z"
+    },
+    {
+      "contentId": "2",
+      "caption": "A butterfly in flight",
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "views": 940,
+      "likes": 61,
+      "createdAt": "2023-03-05T11:00:00Z"
+    },
+    {
+      "contentId": "3",
+      "caption": "A flower opening",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      "views": 1530,
+      "likes": 112,
+      "createdAt": "2023-03-05T12:00:00Z"
+    },
+    {
+      "contentId": "4",
+      "caption": "Big Buck Bunny",
+      "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+      "views": 2100,
+      "likes": 174,
+      "createdAt": "2023-03-05T13:00:00Z"
+    }
+  ]
+}

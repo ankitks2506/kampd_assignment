@@ -1,27 +1,38 @@
 # kampd_assignment
 
-A Flutter app that fetches a list of videos from an API and plays them in a scrollable feed. State is managed with BLoC.
+A Flutter app that plays a list of videos in a vertically scrolling feed. State is managed with BLoC.
+
+## Data
+
+The video list is bundled sample data in `assets/videos.json`. Each entry points to a publicly hosted sample clip, so playback needs an internet connection.
 
 ## Structure
 
-- `lib/repository/` fetches and parses the video list over HTTP
+- `lib/repository/` loads and parses the bundled video list
 - `lib/bloc/` holds the events, states, and bloc for loading, loaded, and error states
-- `lib/models/` defines the video response model
+- `lib/models/` defines the video model
 - `lib/views/` contains the home screen and the video player widget
 
 ## Packages
 
-`flutter_bloc`, `http`, and `cached_video_player`
+`flutter_bloc`, `video_player`, and `material_ui`
 
 ## Run
+
+Requires Flutter 3.47 or later.
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-The API address is set in `lib/constants/app_strings.dart`.
+## Test
+
+```bash
+flutter analyze
+flutter test
+```
 
 ## Demo
 
-[Recording on Google Drive](https://drive.google.com/file/d/1FRLLjUOJGMXbJBc3eHE8WunHNk62mnVw/view?usp=share_link)
+[Recording on Google Drive](https://drive.google.com/file/d/1FRLLjUOJGMXbJBc3eHE8WunHNk62mnVw/view?usp=share_link) of the original version.
